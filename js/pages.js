@@ -13,7 +13,7 @@ const fromHash=()=>{const h=location.hash.slice(1);if(P[h]){cur=h;q=1;view=0;ret
 const render=()=>{const p=P[cur];
  $('pname').textContent=p.name;$('crumb').textContent=p.name;
  $('pprice').innerHTML=eur(p.price)+(p.was?`<s>${eur(p.was)}</s>`:'')+(p.n>1?`<span class="pp">${eur(p.price/p.n)} per doos</span>`:'');
- $('pship').textContent=p.price>=25?'Gratis verzending':'Verzending €4,95';
+ $('pship').textContent=p.n<6?'Gratis verzending · past door je brievenbus':'Gratis verzending';
  $('vars').innerHTML=PACKS.map(v=>`<button data-v="${v.id}" aria-pressed="${v.id===cur}">${v.short}<small>${v.per} · ${eur(v.price)}</small></button>`).join('');
  $('incl').innerHTML=p.incl.map(i=>`<li>${i}</li>`).join('');
  $('gmain').innerHTML=`<svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice">${VIEWS[view](p)}</svg>`;

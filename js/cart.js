@@ -6,7 +6,7 @@ const count=()=>Object.entries(cart).reduce((a,[k,n])=>a+(P[k]?n:0),0);
 const sub=()=>Object.entries(cart).reduce((a,[k,n])=>a+(P[k]?P[k].price*n:0),0);
 const open=on=>{drawer.classList.toggle('on',on);scrim.classList.toggle('on',on);drawer.setAttribute('aria-hidden',!on);if(on)$('closeCart').focus()};
 const addToCart=(id,n)=>{log('In winkelwagen',n+'× '+P[id].name);track('add_to_cart',{currency:'EUR',value:P[id].price*n,items:[gaItem(id,n)]});cart[id]=(cart[id]||0)+n;save();mode='cart';renderCart();open(true)};
-const renderCart=()=>{const c=count();$('cnt').textContent=c;$('cnt').dataset.n=c;const s=sub(),ship=s>=25||!s?0:4.95;
+const renderCart=()=>{const c=count();$('cnt').textContent=c;$('cnt').dataset.n=c;const s=sub(),ship=0;
  if(mode==='done'){$('dtitle').textContent='Bestelling geplaatst';body.innerHTML='<div class="done"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><h3>Bedankt voor je bestelling</h3><p style="color:var(--mute)">Dit was een demo, er is niets betaald of verstuurd.</p></div>';foot.innerHTML='<button class="btn" id="again">Verder winkelen</button>';return}
  if(!c){$('dtitle').textContent='Winkelwagen';body.innerHTML='<div class="empty"><p>Je winkelwagen is leeg.</p></div>';foot.innerHTML='<button class="btn" id="again">Bekijk de boxen</button>';return}
  if(mode==='checkout'){$('dtitle').textContent='Afrekenen';
@@ -17,7 +17,7 @@ const renderCart=()=>{const c=count();$('cnt').textContent=c;$('cnt').dataset.n=
   <label class="chk"><input type="checkbox" name="age" required><span>Ik ben 18 jaar of ouder</span></label><p class="note" id="err" role="alert"></p></form>`;
   foot.innerHTML=`<div class="tot big"><span>Totaal</span><span>${eur(s+ship)}</span></div><button class="btn" form="co" type="submit">Bestelling plaatsen</button><button class="btn ghost" id="back">Terug naar winkelwagen</button><p class="note">Demo: er wordt niets betaald.</p>`;return}
  $('dtitle').textContent=`Winkelwagen (${c})`;
- const left=Math.max(0,25-s);
+ const left=0;
  body.innerHTML=`<div class="free">${left?`Nog <b>${eur(left)}</b> tot gratis verzending`:'<b>Je bestelling wordt gratis verzonden</b>'}<div class="bar"><i style="width:${Math.min(100,s/25*100)}%"></i></div></div>`+
   Object.entries(cart).filter(([k])=>P[k]).map(([k,n])=>`<div class="row"><div class="th"><svg viewBox="60 90 400 280">${BOX('c'+k,'')}</svg></div><b>${P[k].name}</b><b style="white-space:nowrap">${eur(P[k].price*n)}</b><div style="display:flex;gap:14px;align-items:center"><div class="qty"><button data-cd="${k}" aria-label="Minder">−</button><output>${n}</output><button data-ci="${k}" aria-label="Meer">+</button></div><button class="rm" data-rm="${k}">Verwijder</button></div></div>`).join('');
  foot.innerHTML=`<div class="tot"><span>Subtotaal</span><span>${eur(s)}</span></div><div class="tot"><span>Verzending</span><span>${ship?eur(ship):'Gratis'}</span></div><div class="tot big"><span>Totaal</span><span>${eur(s+ship)}</span></div><span class="note">Inclusief btw</span><button class="btn" id="toCo">Verder naar afrekenen</button>`};
