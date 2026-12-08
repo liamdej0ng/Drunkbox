@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boxen · Drunkbox</title>
+<meta name="claude:search" content="Productpagina van Drunkbox met het overzicht van de Solo, Duo en Party Pack en de details per box: prijs, inhoud, bezorging en betaalmethodes. Bezoekers kiezen een box en aantal en zetten die in de winkelwagen.">
+<meta name="description" content="Productpagina van Drunkbox met het overzicht van de Solo, Duo en Party Pack en de details per box: prijs, inhoud, bezorging en betaalmethodes.">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#2340ff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+
+<div class="ann" id="ann">Gratis verzending vanaf €25 · Op werkdagen voor 22:00 besteld, morgen in huis</div>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 30 30"><path d="M3 9l12-6 12 6v13l-12 6-12-6z" fill="#2340ff"/><path d="M3 9l12 6 12-6M15 15v13" fill="none" stroke="#fff" stroke-width="2"/></svg>Drunkbox</a>
+  <ul class="menu" id="menu"><li><a href="boxen.html" aria-current="page">Boxen</a></li><li><a href="inhoud.html">Wat zit erin</a></li><li><a href="vergelijken.html">Vergelijken</a></li><li><a href="klantenservice.html">Klantenservice</a></li></ul>
+  <div class="tools">
+    <button class="ib" id="burger" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="ib" id="openCart" aria-label="Winkelwagen"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cnt" data-n="0">0</span></button>
+  </div>
+</div></header>
+
+<section class="band" id="boxen"><div class="wrap">
+  <h1 class="ph">Onze boxen</h1>
+  <p style="color:var(--mute);margin:0">Kies voor jezelf, met z'n tweeën of voor het hele huis.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="product"><div class="wrap">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="index.html">Home</a><span>/</span><a href="boxen.html">Boxen</a><span>/</span><span id="crumb">Drunkbox Solo</span></nav>
+  <div class="pd">
+    <div class="gal"><div class="main" id="gmain"></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="pdp">
+      <h2 class="pt" id="pname">Drunkbox Solo</h2>
+      <div class="stock">Op voorraad</div>
+      <div class="pr" id="pprice"></div><div class="vat">Inclusief btw · <span id="pship"></span></div>
+      <p style="margin:0">De complete kit voor na het feest. Leg 'm in huis vóór het weekend, of laat 'm bezorgen op het adres van de afterparty.</p>
+      <div class="lab">Kies je box</div>
+      <div class="vars" id="vars"></div>
+      <div class="buy">
+        <div class="qty"><button id="dec" aria-label="Minder">−</button><output id="q">1</output><button id="inc" aria-label="Meer">+</button></div>
+        <button class="btn" id="add"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>In winkelwagen</button>
+      </div>
+      <div class="dl">
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span id="eta">Op werkdagen voor 22:00 besteld, morgen in huis</span></div>
+        <div><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg>14 dagen bedenktijd op ongeopende dozen</div>
+      </div>
+      <div class="pay" aria-label="Betaalmethodes"><span>iDEAL</span><span>Bancontact</span><span>Creditcard</span><span>PayPal</span><span>Klarna</span></div>
+      <div class="acc">
+        <details open><summary>Wat zit erin</summary><ul id="incl"></ul></details>
+        <details><summary>Bezorging en retourneren</summary><p>We versturen met PostNL. Op werkdagen voor 22:00 besteld, dan bezorgen we de volgende dag. Ongeopende dozen kun je binnen 14 dagen retourneren. Medicijnen en geopende verpakkingen nemen we niet retour.</p></details>
+        <details><summary>Veiligheid en gebruik</summary><p>De alcoholtester geeft een indicatie, geen officiële meting. Heb je gedronken, rijd dan niet. Gebruik paracetamol volgens de bijsluiter. Gaat het echt niet goed met iemand, bel dan 112.</p></details>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:20px">Voorbeeldprijzen. Afrekenen op deze site is een demo, er wordt niets betaald of verstuurd.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="index.html" style="color:#fff;margin-bottom:12px"><svg viewBox="0 0 30 30"><path d="M3 9l12-6 12 6v13l-12 6-12-6z" fill="#fff"/><path d="M3 9l12 6 12-6M15 15v13" fill="none" stroke="#2340ff" stroke-width="2"/></svg>Drunkbox</a>
+      <p>Alles voor na een avond te veel drinken, in één doos. Alleen voor 18+. Drink met mate.</p>
+      <form class="nl" id="nl" novalidate><label for="nlm">Schrijf je in voor de nieuwsbrief</label><div><input id="nlm" type="email" placeholder="je@email.nl" autocomplete="email"><button class="btn" type="submit">Aanmelden</button></div><p class="note" id="nlmsg" role="status"></p></form></div>
+    <div><h4>Shop</h4><ul><li><a href="boxen.html#solo">Drunkbox Solo</a></li><li><a href="boxen.html#duo">Drunkbox Duo</a></li><li><a href="boxen.html#party">Party Pack</a></li><li><a href="vergelijken.html">Vergelijken</a></li></ul></div>
+    <div><h4>Klantenservice</h4><ul><li><a href="klantenservice.html">Veelgestelde vragen</a></li><li><a href="klantenservice.html">Bezorging</a></li><li><a href="klantenservice.html">Retourneren</a></li><li><a href="klantenservice.html">Contact</a></li></ul></div>
+    <div><h4>Over Drunkbox</h4><ul><li><a href="inhoud.html">Wat zit erin</a></li><li><a href="klantenservice.html#veilig">Verantwoord drinken</a></li><li><a href="index.html">Algemene voorwaarden</a></li><li><a href="index.html">Privacybeleid</a></li><li><a href="#" data-open-policy>Cookiebeleid</a></li><li><a href="#" data-ck="prefs">Cookie-instellingen</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Drunkbox · NIX18</span><div class="pay"><span>iDEAL</span><span>Bancontact</span><span>Creditcard</span><span>PayPal</span><span>Klarna</span></div></div>
+</div></footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookies" aria-hidden="true">
+  <div id="ckMain">
+    <p><b>Wij gebruiken cookies</b><br>Noodzakelijke cookies houden je winkelwagen en je keuze bij. Met jouw toestemming gebruiken we ook analytische en marketingcookies. <button class="lnk" data-open-policy>Cookiebeleid</button></p>
+    <div class="ckb"><button class="btn" data-ck="all">Alles accepteren</button><button class="btn ghost" data-ck="min">Alleen noodzakelijk</button><button class="lnk" data-ck="prefs">Instellingen</button></div>
+  </div>
+  <form id="ckPrefs" hidden>
+    <p><b>Cookie-instellingen</b></p>
+    <label class="tg"><span><b>Noodzakelijk</b><small>Winkelwagen en je cookiekeuze. Altijd aan.</small></span><input type="checkbox" checked disabled></label>
+    <label class="tg"><span><b>Analytisch</b><small>Anoniem meten hoe de site gebruikt wordt.</small></span><input type="checkbox" id="ckA"></label>
+    <label class="tg"><span><b>Marketing</b><small>Advertenties afstemmen op jouw interesses.</small></span><input type="checkbox" id="ckM"></label>
+    <div class="ckb"><button class="btn" type="submit">Keuze opslaan</button><button class="btn ghost" type="button" data-ck="all">Alles accepteren</button></div>
+  </form>
+</div>
+<div class="modal" id="policy" role="dialog" aria-modal="true" aria-labelledby="polT" hidden>
+  <div class="mbox">
+    <div class="dh"><h3 id="polT">Cookiebeleid</h3><button class="ib" data-close-policy aria-label="Sluiten"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mb">
+      <p>Drunkbox gebruikt cookies: kleine tekstbestanden die in je browser worden opgeslagen. Noodzakelijke cookies plaatsen we altijd. Voor andere cookies vragen we eerst toestemming. Je kunt je keuze altijd aanpassen via <b>Cookie-instellingen</b> onderaan de pagina.</p>
+      <table class="ct"><thead><tr><th>Cookie</th><th>Soort</th><th>Doel</th><th>Bewaartermijn</th></tr></thead><tbody id="ctb"></tbody></table>
+      <p class="note">Je huidige keuze: <span id="ckNow">nog niet gekozen</span></p>
+      <div class="ckb"><button class="btn ghost" data-ck="prefs">Instellingen wijzigen</button><button class="btn ghost" id="ckDel">Alle cookies verwijderen</button></div>
+    </div>
+  </div>
+</div>
+<div class="mbar" id="mbar"><b id="mbt">Drunkbox Solo · €14,95</b><button class="btn" id="madd">In winkelwagen</button></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Winkelwagen" aria-hidden="true">
+  <div class="dh"><h3 id="dtitle">Winkelwagen</h3><button class="ib" id="closeCart" aria-label="Sluiten"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="db" id="dbody"></div>
+  <div class="df" id="dfoot"></div>
+</aside>
+
+<script src="js/data.js?v=6"></script>
+<script src="js/cookies.js?v=6"></script>
+<script src="js/cart.js?v=6"></script>
+<script src="js/pages.js?v=6"></script>
+</body>
+</html>
