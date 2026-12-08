@@ -66,7 +66,7 @@ const store={get:k=>ck.get(k)??(()=>{try{return localStorage.getItem(k)}catch(e)
  set:(k,v,d)=>{ck.set(k,v,d);if(ck.get(k)===null){try{localStorage.setItem(k,v)}catch(e){}}},
  del:k=>{ck.del(k);try{localStorage.removeItem(k)}catch(e){}}};
 // Vul hier je Google Analytics Measurement-ID in (begint met G-). Leeg = Analytics staat uit.
-const GA_ID='';
+const GA_ID='G-SZJJG4EWV1';
 const COOKIES=[['db_consent','Noodzakelijk','Onthoudt je cookiekeuze','6 maanden'],['db_cart','Noodzakelijk','Onthoudt wat er in je winkelwagen zit','30 dagen'],['_ga','Analytisch','Google Analytics: onderscheidt bezoekers zodat we anoniem kunnen tellen hoe de site gebruikt wordt (alleen met toestemming)','13 maanden'],['_ga_*','Analytisch','Google Analytics: onthoudt je bezoeksessie (alleen met toestemming)','13 maanden'],['_db_ads','Marketing','Meet of advertenties werken (alleen met toestemming)','3 maanden']];
 $('ctb').innerHTML=COOKIES.map(r=>'<tr>'+r.map((x,i)=>i?`<td>${x}</td>`:`<td><code>${x}</code></td>`).join('')+'</tr>').join('');
 const readConsent=()=>{try{return JSON.parse(store.get('db_consent'))}catch(e){return null}};
