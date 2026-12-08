@@ -119,12 +119,35 @@
       <form class="nl" id="nl" novalidate><label for="nlm">Schrijf je in voor de nieuwsbrief</label><div><input id="nlm" type="email" placeholder="je@email.nl" autocomplete="email"><button class="btn" type="submit">Aanmelden</button></div><p class="note" id="nlmsg" role="status"></p></form></div>
     <div><h4>Shop</h4><ul><li><a href="#product" data-pick="solo">Drunkbox Solo</a></li><li><a href="#product" data-pick="duo">Drunkbox Duo</a></li><li><a href="#product" data-pick="party">Party Pack</a></li><li><a href="#vergelijk">Vergelijken</a></li></ul></div>
     <div><h4>Klantenservice</h4><ul><li><a href="#faq">Veelgestelde vragen</a></li><li><a href="#faq">Bezorging</a></li><li><a href="#faq">Retourneren</a></li><li><a href="#faq">Contact</a></li></ul></div>
-    <div><h4>Over Drunkbox</h4><ul><li><a href="#inhoud">Wat zit erin</a></li><li><a href="#top">Verantwoord drinken</a></li><li><a href="#top">Algemene voorwaarden</a></li><li><a href="#top">Privacybeleid</a></li></ul></div>
+    <div><h4>Over Drunkbox</h4><ul><li><a href="#inhoud">Wat zit erin</a></li><li><a href="#top">Verantwoord drinken</a></li><li><a href="#top">Algemene voorwaarden</a></li><li><a href="#top">Privacybeleid</a></li><li><a href="#" data-open-policy>Cookiebeleid</a></li><li><a href="#" data-ck="prefs">Cookie-instellingen</a></li></ul></div>
   </div>
   <div class="base"><span>© 2026 Drunkbox · NIX18</span><div class="pay"><span>iDEAL</span><span>Bancontact</span><span>Creditcard</span><span>PayPal</span><span>Klarna</span></div></div>
 </div></footer>
 
-<div class="cookie" id="cookie" role="dialog" aria-label="Cookies"><p><b style="color:var(--ink)">Cookies</b><br>We gebruiken cookies om de site goed te laten werken en je winkelwagen te onthouden.</p><div><button class="btn" data-ck="all">Accepteren</button><button class="btn ghost" data-ck="min">Alleen noodzakelijk</button></div></div>
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookies" aria-hidden="true">
+  <div id="ckMain">
+    <p><b>Wij gebruiken cookies</b><br>Noodzakelijke cookies houden je winkelwagen en je keuze bij. Met jouw toestemming gebruiken we ook analytische en marketingcookies. <button class="lnk" data-open-policy>Cookiebeleid</button></p>
+    <div class="ckb"><button class="btn" data-ck="all">Alles accepteren</button><button class="btn ghost" data-ck="min">Alleen noodzakelijk</button><button class="lnk" data-ck="prefs">Instellingen</button></div>
+  </div>
+  <form id="ckPrefs" hidden>
+    <p><b>Cookie-instellingen</b></p>
+    <label class="tg"><span><b>Noodzakelijk</b><small>Winkelwagen en je cookiekeuze. Altijd aan.</small></span><input type="checkbox" checked disabled></label>
+    <label class="tg"><span><b>Analytisch</b><small>Anoniem meten hoe de site gebruikt wordt.</small></span><input type="checkbox" id="ckA"></label>
+    <label class="tg"><span><b>Marketing</b><small>Advertenties afstemmen op jouw interesses.</small></span><input type="checkbox" id="ckM"></label>
+    <div class="ckb"><button class="btn" type="submit">Keuze opslaan</button><button class="btn ghost" type="button" data-ck="all">Alles accepteren</button></div>
+  </form>
+</div>
+<div class="modal" id="policy" role="dialog" aria-modal="true" aria-labelledby="polT" hidden>
+  <div class="mbox">
+    <div class="dh"><h3 id="polT">Cookiebeleid</h3><button class="ib" data-close-policy aria-label="Sluiten"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mb">
+      <p>Drunkbox gebruikt cookies: kleine tekstbestanden die in je browser worden opgeslagen. Noodzakelijke cookies plaatsen we altijd. Voor andere cookies vragen we eerst toestemming. Je kunt je keuze altijd aanpassen via <b>Cookie-instellingen</b> onderaan de pagina.</p>
+      <table class="ct"><thead><tr><th>Cookie</th><th>Soort</th><th>Doel</th><th>Bewaartermijn</th></tr></thead><tbody id="ctb"></tbody></table>
+      <p class="note">Je huidige keuze: <span id="ckNow">nog niet gekozen</span></p>
+      <div class="ckb"><button class="btn ghost" data-ck="prefs">Instellingen wijzigen</button><button class="btn ghost" id="ckDel">Alle cookies verwijderen</button></div>
+    </div>
+  </div>
+</div>
 <div class="mbar" id="mbar"><b id="mbt">Drunkbox Solo · €14,95</b><button class="btn" id="madd">In winkelwagen</button></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Winkelwagen" aria-hidden="true">

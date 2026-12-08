@@ -58,12 +58,37 @@ $('faqs').innerHTML=FAQ.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p
 const burger=$('burger');burger.onclick=()=>{const o=$('menu').classList.toggle('open');burger.setAttribute('aria-expanded',o)};
 $('menu').addEventListener('click',e=>{if(e.target.closest('a')){$('menu').classList.remove('open');burger.setAttribute('aria-expanded',false)}});
 
-const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-if(!ls.get('drunkbox-cookie'))$('cookie').classList.add('on');
-$('cookie').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b){ls.set('drunkbox-cookie',b.dataset.ck);$('cookie').classList.remove('on')}});
+const ck={
+ get(n){const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):null},
+ set(n,v,days){let s=n+'='+encodeURIComponent(v)+'; Max-Age='+days*86400+'; Path=/; SameSite=Lax';if(location.protocol==='https:')s+='; Secure';try{document.cookie=s}catch(e){}},
+ del(n){try{document.cookie=n+'=; Max-Age=0; Path=/'}catch(e){}}};
+const store={get:k=>ck.get(k)??(()=>{try{return localStorage.getItem(k)}catch(e){return null}})(),
+ set:(k,v,d)=>{ck.set(k,v,d);if(ck.get(k)===null){try{localStorage.setItem(k,v)}catch(e){}}},
+ del:k=>{ck.del(k);try{localStorage.removeItem(k)}catch(e){}}};
+const COOKIES=[['db_consent','Noodzakelijk','Onthoudt je cookiekeuze','6 maanden'],['db_cart','Noodzakelijk','Onthoudt wat er in je winkelwagen zit','30 dagen'],['_db_stats','Analytisch','Telt anoniem welke pagina\'s bekeken worden (alleen met toestemming)','12 maanden'],['_db_ads','Marketing','Meet of advertenties werken (alleen met toestemming)','3 maanden']];
+$('ctb').innerHTML=COOKIES.map(r=>'<tr>'+r.map((x,i)=>i?`<td>${x}</td>`:`<td><code>${x}</code></td>`).join('')+'</tr>').join('');
+const readConsent=()=>{try{return JSON.parse(store.get('db_consent'))}catch(e){return null}};
+let consent=readConsent();
+const applyConsent=()=>{
+ if(consent&&consent.a){if(!ck.get('_db_stats'))ck.set('_db_stats',Math.random().toString(36).slice(2,10),365)}else ck.del('_db_stats');
+ if(consent&&consent.m){if(!ck.get('_db_ads'))ck.set('_db_ads','1',90)}else ck.del('_db_ads');
+ $('ckNow').textContent=consent?['noodzakelijk',consent.a&&'analytisch',consent.m&&'marketing'].filter(Boolean).join(', ')+' (opgeslagen op '+new Date(consent.t).toLocaleDateString('nl-NL')+')':'nog niet gekozen'};
+const saveConsent=(a,m)=>{consent={n:1,a:a?1:0,m:m?1:0,t:Date.now()};store.set('db_consent',JSON.stringify(consent),182);applyConsent();showBanner(false)};
+const showBanner=(on,prefs)=>{$('cookie').classList.toggle('on',on);$('cookie').setAttribute('aria-hidden',!on);$('ckMain').hidden=!!prefs;$('ckPrefs').hidden=!prefs;
+ if(prefs){$('ckA').checked=!!(consent&&consent.a);$('ckM').checked=!!(consent&&consent.m)}};
+const policy=on=>{$('policy').hidden=!on};
+applyConsent();if(!consent)showBanner(true);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ck]');if(b){e.preventDefault();const v=b.dataset.ck;
+  if(v==='all')saveConsent(1,1);else if(v==='min')saveConsent(0,0);else{policy(false);showBanner(true,true)}}
+ if(e.target.closest('[data-open-policy]')){e.preventDefault();policy(true)}
+ if(e.target.closest('[data-close-policy]')||e.target.id==='policy')policy(false)});
+$('ckPrefs').addEventListener('submit',e=>{e.preventDefault();saveConsent($('ckA').checked,$('ckM').checked)});
+$('ckDel').onclick=()=>{COOKIES.forEach(([n])=>store.del(n));consent=null;cart={};renderCart();applyConsent();policy(false);showBanner(true)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')policy(false)});
 
-let cart={};try{cart=JSON.parse(ls.get('drunkbox-cart')||'{}')||{}}catch(e){}
-const save=()=>ls.set('drunkbox-cart',JSON.stringify(cart));
+let cart={};try{cart=JSON.parse(store.get('db_cart')||'{}')||{}}catch(e){}
+const save=()=>{if(Object.keys(cart).length)store.set('db_cart',JSON.stringify(cart),30);else store.del('db_cart')};
 const drawer=$('drawer'),scrim=$('scrim'),body=$('dbody'),foot=$('dfoot');let mode='cart';
 const count=()=>Object.entries(cart).reduce((a,[k,n])=>a+(P[k]?n:0),0);
 const sub=()=>Object.entries(cart).reduce((a,[k,n])=>a+(P[k]?P[k].price*n:0),0);
