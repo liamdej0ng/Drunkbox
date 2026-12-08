@@ -36,7 +36,7 @@ const render=()=>{const p=P[cur];
  $('thumbs').innerHTML=VIEWS.map((f,i)=>`<button data-g="${i}" aria-pressed="${i===view}" aria-label="Afbeelding ${i+1}"><svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid slice">${f(p).replace(/id="(\w)(m|w)/g,'id="$1$2x').replace(/url\(#(\w)(m|w)/g,'url(#$1$2x')}</svg></button>`).join('');
  $('q').textContent=q;$('mbt').textContent=p.name+' · '+eur(p.price)};
 render();
-const goProduct=id=>{cur=id;q=1;view=0;render();$('product').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const goProduct=id=>{track('view_item',{currency:'EUR',value:P[id].price,items:[gaItem(id,1)]});cur=id;q=1;view=0;render();$('product').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){e.preventDefault();goProduct(b.dataset.pick)}
  const k=e.target.closest('[data-quick]');if(k){addToCart(k.dataset.quick,1)}});
 $('vars').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){cur=b.dataset.v;render()}});
@@ -65,12 +65,25 @@ const ck={
 const store={get:k=>ck.get(k)??(()=>{try{return localStorage.getItem(k)}catch(e){return null}})(),
  set:(k,v,d)=>{ck.set(k,v,d);if(ck.get(k)===null){try{localStorage.setItem(k,v)}catch(e){}}},
  del:k=>{ck.del(k);try{localStorage.removeItem(k)}catch(e){}}};
-const COOKIES=[['db_consent','Noodzakelijk','Onthoudt je cookiekeuze','6 maanden'],['db_cart','Noodzakelijk','Onthoudt wat er in je winkelwagen zit','30 dagen'],['_db_stats','Analytisch','Telt anoniem welke pagina\'s bekeken worden (alleen met toestemming)','12 maanden'],['_db_ads','Marketing','Meet of advertenties werken (alleen met toestemming)','3 maanden']];
+// Vul hier je Google Analytics Measurement-ID in (begint met G-). Leeg = Analytics staat uit.
+const GA_ID='';
+const COOKIES=[['db_consent','Noodzakelijk','Onthoudt je cookiekeuze','6 maanden'],['db_cart','Noodzakelijk','Onthoudt wat er in je winkelwagen zit','30 dagen'],['_ga','Analytisch','Google Analytics: onderscheidt bezoekers zodat we anoniem kunnen tellen hoe de site gebruikt wordt (alleen met toestemming)','13 maanden'],['_ga_*','Analytisch','Google Analytics: onthoudt je bezoeksessie (alleen met toestemming)','13 maanden'],['_db_ads','Marketing','Meet of advertenties werken (alleen met toestemming)','3 maanden']];
 $('ctb').innerHTML=COOKIES.map(r=>'<tr>'+r.map((x,i)=>i?`<td>${x}</td>`:`<td><code>${x}</code></td>`).join('')+'</tr>').join('');
 const readConsent=()=>{try{return JSON.parse(store.get('db_consent'))}catch(e){return null}};
 let consent=readConsent();
+const gaCookies=()=>document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>n==='_ga'||n.startsWith('_ga_'));
+const killGA=()=>{if(GA_ID)window['ga-disable-'+GA_ID]=true;const h=location.hostname;gaCookies().forEach(n=>[h,'.'+h,''].forEach(d=>{try{document.cookie=n+'=; Max-Age=0; Path=/'+(d?'; Domain='+d:'')}catch(e){}}))};
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};
+let gaOn=false;
+const loadGA=m=>{if(!GA_ID)return;window['ga-disable-'+GA_ID]=false;
+ const cs={analytics_storage:'granted',ad_storage:m?'granted':'denied',ad_user_data:m?'granted':'denied',ad_personalization:m?'granted':'denied'};
+ if(gaOn){gtag('consent','update',cs);return}
+ gaOn=true;gtag('consent','default',cs);gtag('js',new Date());gtag('config',GA_ID,{cookie_expires:34128000});
+ const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(s)};
+const track=(name,params)=>{if(gaOn&&consent&&consent.a)gtag('event',name,params)};
+const gaItem=(id,n)=>({item_id:id,item_name:P[id].name,price:P[id].price,quantity:n});
 const applyConsent=()=>{
- if(consent&&consent.a){if(!ck.get('_db_stats'))ck.set('_db_stats',Math.random().toString(36).slice(2,10),365)}else ck.del('_db_stats');
+ if(consent&&consent.a)loadGA(consent.m);else{if(gaOn)gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});killGA()}
  if(consent&&consent.m){if(!ck.get('_db_ads'))ck.set('_db_ads','1',90)}else ck.del('_db_ads');
  $('ckNow').textContent=consent?['noodzakelijk',consent.a&&'analytisch',consent.m&&'marketing'].filter(Boolean).join(', ')+' (opgeslagen op '+new Date(consent.t).toLocaleDateString('nl-NL')+')':'nog niet gekozen'};
 const saveConsent=(a,m)=>{consent={n:1,a:a?1:0,m:m?1:0,t:Date.now()};store.set('db_consent',JSON.stringify(consent),182);applyConsent();showBanner(false)};
@@ -93,7 +106,7 @@ const drawer=$('drawer'),scrim=$('scrim'),body=$('dbody'),foot=$('dfoot');let mo
 const count=()=>Object.entries(cart).reduce((a,[k,n])=>a+(P[k]?n:0),0);
 const sub=()=>Object.entries(cart).reduce((a,[k,n])=>a+(P[k]?P[k].price*n:0),0);
 const open=on=>{drawer.classList.toggle('on',on);scrim.classList.toggle('on',on);drawer.setAttribute('aria-hidden',!on);if(on)$('closeCart').focus()};
-const addToCart=(id,n)=>{cart[id]=(cart[id]||0)+n;save();mode='cart';renderCart();open(true)};
+const addToCart=(id,n)=>{track('add_to_cart',{currency:'EUR',value:P[id].price*n,items:[gaItem(id,n)]});cart[id]=(cart[id]||0)+n;save();mode='cart';renderCart();open(true)};
 const renderCart=()=>{const c=count();$('cnt').textContent=c;$('cnt').dataset.n=c;const s=sub(),ship=s>=25||!s?0:4.95;
  if(mode==='done'){$('dtitle').textContent='Bestelling geplaatst';body.innerHTML='<div class="done"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><h3>Bedankt voor je bestelling</h3><p style="color:var(--mute)">Dit was een demo, er is niets betaald of verstuurd.</p></div>';foot.innerHTML='<button class="btn" id="again">Verder winkelen</button>';return}
  if(!c){$('dtitle').textContent='Winkelwagen';body.innerHTML='<div class="empty"><p>Je winkelwagen is leeg.</p></div>';foot.innerHTML='<button class="btn" id="again">Bekijk de boxen</button>';return}
@@ -119,12 +132,12 @@ drawer.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)ret
  if(b.dataset.ci){cart[b.dataset.ci]++;save();renderCart()}
  if(b.dataset.cd){cart[b.dataset.cd]--;if(cart[b.dataset.cd]<1)delete cart[b.dataset.cd];save();renderCart()}
  if(b.dataset.rm){delete cart[b.dataset.rm];save();renderCart()}
- if(b.id==='toCo'){mode='checkout';renderCart()}
+ if(b.id==='toCo'){track('begin_checkout',{currency:'EUR',value:sub(),items:Object.entries(cart).filter(([k])=>P[k]).map(([k,n])=>gaItem(k,n))});mode='checkout';renderCart()}
  if(b.id==='back'){mode='cart';renderCart()}
  if(b.id==='again'){mode='cart';renderCart();open(false);$('boxen').scrollIntoView()}});
 drawer.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  const bad=[...f.elements].find(x=>x.required&&(x.type==='checkbox'?!x.checked:!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value))));
  if(bad){$('err').textContent=bad.type==='checkbox'?'Je moet 18+ zijn om te bestellen.':'Vul alle velden goed in.';bad.focus();return}
- cart={};save();mode='done';renderCart()});
+ track('purchase',{transaction_id:'demo-'+Date.now(),currency:'EUR',value:sub(),items:Object.entries(cart).filter(([k])=>P[k]).map(([k,n])=>gaItem(k,n))});cart={};save();mode='done';renderCart()});
 try{const io=new IntersectionObserver(([en])=>{$('mbar').classList.toggle('on',!en.isIntersecting&&en.boundingClientRect.top<0)});io.observe($('add'))}catch(e){}
 $('nl').addEventListener('submit',e=>{e.preventDefault();const v=$('nlm').value.trim(),ok=/^\S+@\S+\.\S+$/.test(v);$('nlmsg').textContent=ok?'Bedankt! Je bent ingeschreven (demo, er wordt niets verstuurd).':'Vul een geldig e-mailadres in.';if(ok)$('nlm').value=''});
