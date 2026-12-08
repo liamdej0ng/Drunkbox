@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2340ff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -28,13 +28,29 @@
 
 <section class="band" id="faq"><div class="wrap">
   <div><h1 class="ph">Veelgestelde vragen</h1><div class="help"><b>Nog een vraag?</b><p>Mail ons via klantenservice@drunkbox.nl. We reageren op werkdagen binnen 24 uur.</p></div></div>
-  <div id="faqs"></div>
+  <div><label class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fsearch" type="search" placeholder="Zoek in de vragen" aria-label="Zoek in de vragen"></label><div id="faqs"></div></div>
 </div></section>
 
 <section class="band" id="veilig" style="background:var(--soft)"><div class="wrap ks">
   <div><h2>Bezorging</h2><p>We versturen met PostNL. Op werkdagen voor 22:00 besteld, dan bezorgen we de volgende werkdag. Vanaf €25 is verzending gratis, daaronder betaal je €4,95.</p></div>
   <div><h2>Retourneren</h2><p>Ongeopende dozen kun je binnen 14 dagen terugsturen. Medicijnen en geopende verpakkingen nemen we om hygiënische redenen niet retour.</p></div>
   <div><h2>Verantwoord drinken</h2><p>De alcoholtester geeft een indicatie, geen officiële meting. Heb je gedronken, rijd dan niet. Gaat het echt niet goed met iemand, bel 112.</p></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap ct2">
+  <div>
+    <h2>Contact</h2>
+    <p style="color:var(--mute)">Staat je vraag er niet tussen? Stuur ons een bericht.</p>
+    <dl class="hours"><dt>E-mail</dt><dd>klantenservice@drunkbox.nl</dd><dt>Bereikbaar</dt><dd>Ma t/m vr, 9:00–17:00</dd><dt>Reactie</dt><dd>Binnen 24 uur op werkdagen</dd></dl>
+  </div>
+  <form class="cf" id="cform" novalidate>
+    <label>Onderwerp<select name="onderwerp" required><option value="">Kies een onderwerp</option><option>Mijn bestelling</option><option>Bezorging</option><option>Retourneren</option><option>Zakelijk bestellen</option><option>Iets anders</option></select></label>
+    <label>Naam<input type="text" name="naam" required autocomplete="name"></label>
+    <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+    <label>Bericht<textarea name="bericht" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Verstuur bericht</button>
+    <p class="note" id="cmsg" role="status"></p>
+  </form>
 </div></section>
 
 <footer><div class="wrap">
@@ -80,9 +96,9 @@
   <div class="df" id="dfoot"></div>
 </aside>
 
-<script src="js/data.js?v=6"></script>
-<script src="js/cookies.js?v=6"></script>
-<script src="js/cart.js?v=6"></script>
-<script src="js/pages.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/cookies.js?v=7"></script>
+<script src="js/cart.js?v=7"></script>
+<script src="js/pages.js?v=7"></script>
 </body>
 </html>

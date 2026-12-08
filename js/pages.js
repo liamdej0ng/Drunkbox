@@ -4,7 +4,8 @@ if(has('grid'))$('grid').innerHTML=PACKS.map(p=>`<article class="card"><button c
  <div class="bd"><h3>${p.name}</h3><div class="sub">${p.sub}</div><div class="stock">Op voorraad</div>
  <div class="pr">${eur(p.price)}${p.was?`<s>${eur(p.was)}</s>`:''}${p.n>1?`<span class="pp">${eur(p.price/p.n)} per doos</span>`:''}</div>
  <div class="row2"><button class="btn ghost" data-pick="${p.id}">Bekijk</button><button class="btn" data-quick="${p.id}" aria-label="${p.name} in winkelwagen"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M12 11v6M9 14h6"/></svg></button></div></div></article>`).join('');
-if(has('list'))$('list').innerHTML=ITEMS.map(([k,a,b,c])=>`<div class="li"><div class="n"><svg class="i" viewBox="0 0 24 24">${IC[k]}</svg></div><h3>${a}</h3><span>${c}</span><p>${b}</p></div>`).join('');
+if(has('list'))$('list').innerHTML=ITEMS.map(([k,a,b,c])=>`<div class="li"><div class="n"><svg class="i" viewBox="0 0 24 24">${IC[k]}</svg></div><h3>${a}</h3><span>${c}</span><p>${b}</p>${has('inhoudpage')?`<p class="tip"><b>Tip:</b> ${TIPS[k]}</p>`:''}</div>`).join('');
+if(has('moments'))$('moments').innerHTML=MOMENTS.map(([id,t,s])=>`<a class="mo" href="boxen.html#${id}" data-pick="${id}"><b>${t}</b><span>${s}</span><em>${P[id].name} · ${eur(P[id].price)}</em></a>`).join('');
 
 // Productpagina (boxen.html)
 let cur='solo',q=1,view=0;
@@ -39,7 +40,26 @@ if(has('eta')){const eta=()=>{const d=new Date(),day=d.getDay(),h=d.getHours();
  if(day>=1&&day<=5&&h<22){const m=(22-h)*60-d.getMinutes();$('eta').innerHTML=`Bestel binnen <b>${Math.floor(m/60)} uur ${m%60} min</b>, ${day===5?'maandag':'morgen'} in huis`}
  else $('eta').textContent='Op werkdagen voor 22:00 besteld, morgen in huis'};
 eta();setInterval(eta,60000)}
-if(has('faqs'))$('faqs').innerHTML=FAQ.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('');
+if(has('faqs')){const cats=[...new Set(FAQ.map(f=>f[0]))];
+ const draw=t=>{t=(t||'').toLowerCase().trim();let n=0;
+  $('faqs').innerHTML=cats.map(c=>{const r=FAQ.filter(f=>f[0]===c&&(!t||(f[1]+' '+f[2]).toLowerCase().includes(t)));n+=r.length;return r.length?`<h3 class="fc">${c}</h3>`+r.map(([,a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join(''):''}).join('')||'<p class="empty">Geen vragen gevonden. Stel je vraag via het contactformulier.</p>';return n};
+ draw();if(has('fsearch')){let tm;$('fsearch').addEventListener('input',e=>{const n=draw(e.target.value);clearTimeout(tm);tm=setTimeout(()=>log('FAQ gezocht',n+' resultaten'),600)})}}
+
+// Box-kiezer (vergelijken.html)
+if(has('picker')){const ans={p:null,w:null};
+ const W={uit:'na een avond uit',fest:'op festival',huis:'na een huisfeest'};
+ $('picker').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const [k,v]=b.dataset.a.split(':');ans[k]=v;
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(ans.p&&ans.w){const id=ans.p==='1'?'solo':ans.p==='2'?'duo':'party',pk=P[id];
+   $('advies').innerHTML=`<div class="adv"><div><small>Ons advies</small><b>${pk.name}</b><span>${pk.per} · ${eur(pk.price)}${pk.n>1?' · '+eur(pk.price/pk.n)+' per doos':''}, ideaal ${W[ans.w]}.</span></div><a class="btn" href="boxen.html#${id}" data-pick="${id}">Bekijk ${pk.short}</a></div>`;
+   log('Box-kiezer advies',pk.name)}})}
+
+// Contactformulier (klantenservice.html), demo: verstuurt niets
+if(has('cform'))$('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ const bad=[...f.elements].find(x=>x.required&&(!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value))));
+ if(bad){$('cmsg').textContent='Vul alle velden goed in.';bad.focus();return}
+ log('Contactformulier verstuurd (demo)',f.elements.onderwerp.value);
+ f.reset();$('cmsg').textContent='Bedankt! We reageren binnen 24 uur op werkdagen. (Demo: er is niets verstuurd.)'});;
 
 // Menu (mobiel)
 const burger=$('burger');burger.onclick=()=>{const o=$('menu').classList.toggle('open');burger.setAttribute('aria-expanded',o)};

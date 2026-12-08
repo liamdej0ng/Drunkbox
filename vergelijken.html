@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2340ff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 
@@ -26,8 +26,19 @@
   </div>
 </div></header>
 
+<section class="band" id="kiezer" style="padding-bottom:0"><div class="wrap">
+  <div class="pick" id="picker">
+    <h1 class="ph">Welke box past bij jou?</h1>
+    <p class="q">Voor hoeveel personen?</p>
+    <div class="opts"><button data-a="p:1" aria-pressed="false">Alleen ik</button><button data-a="p:2" aria-pressed="false">Met z'n tweeën</button><button data-a="p:3" aria-pressed="false">3 of meer</button></div>
+    <p class="q">Wanneer gebruik je hem?</p>
+    <div class="opts"><button data-a="w:uit" aria-pressed="false">Avondje uit</button><button data-a="w:fest" aria-pressed="false">Festival</button><button data-a="w:huis" aria-pressed="false">Huisfeest</button></div>
+    <div id="advies" aria-live="polite"></div>
+  </div>
+</div></section>
+
 <section class="band" id="vergelijk" style="background:var(--bg)"><div class="wrap">
-  <h1 class="ph">Vergelijk de boxen</h1>
+  <h2>Alles op een rij</h2>
   <div class="cmp"><table>
     <thead><tr><th></th><th>Solo</th><th class="hl"><small>Meest gekozen</small>Duo</th><th>Party Pack</th></tr></thead>
     <tbody id="cmpb"></tbody>
@@ -78,9 +89,9 @@
   <div class="df" id="dfoot"></div>
 </aside>
 
-<script src="js/data.js?v=6"></script>
-<script src="js/cookies.js?v=6"></script>
-<script src="js/cart.js?v=6"></script>
-<script src="js/pages.js?v=6"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/cookies.js?v=7"></script>
+<script src="js/cart.js?v=7"></script>
+<script src="js/pages.js?v=7"></script>
 </body>
 </html>
